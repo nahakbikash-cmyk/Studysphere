@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>StudySphere | CBSE Class 10</title>
+<style>
+:root{--bg:#f5f7fb;--ink:#172033;--muted:#667085;--navy:#101827;--blue:#4567f5;--purple:#7657e8;--line:#e7eaf1;--card:#fff;--green:#15966a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--navy);color:#fff;padding:18px max(5vw,20px);display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;top:0;z-index:5;box-shadow:0 5px 20px #10182722}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:20px;letter-spacing:-.5px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#6485ff,#a16bf3);display:grid;place-items:center;font-size:20px}
+nav{display:flex;gap:20px;align-items:center}nav a{color:#dce3f5;text-decoration:none;font-size:14px;font-weight:600}nav a:hover{color:#fff}
+button,.btn{border:0;border-radius:11px;padding:11px 16px;font-weight:750;cursor:pointer;font-size:14px}.admin-btn{background:#263653;color:white;border:1px solid #405171}.primary{background:var(--blue);color:white}.soft{background:#eef1ff;color:#3e56cf}.danger{background:#fff0f0;color:#c43d3d}
+.hero{padding:72px max(5vw,20px) 65px;background:radial-gradient(circle at 85% 20%,#6755d8 0,transparent 30%),linear-gradient(120deg,#111c36,#1c2d59 60%,#293b77);color:white;overflow:hidden}
+.hero-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.3fr .7fr;gap:35px;align-items:center}.eyebrow{color:#bdcaff;text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:800}.hero h1{font-size:clamp(36px,5vw,58px);line-height:1.06;letter-spacing:-2px;margin:15px 0}.hero p{color:#d7def2;line-height:1.7;max-width:620px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.hero .secondary{background:#ffffff18;color:white;border:1px solid #ffffff44}.hero-art{background:#ffffff12;border:1px solid #ffffff2b;border-radius:28px;padding:26px;transform:rotate(2deg)}.hero-art .big{font-size:65px}.hero-art h3{margin:8px 0}.hero-art p{font-size:13px;margin:5px 0}
+.wrap{max-width:1180px;margin:auto;padding:38px max(5vw,20px)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:20px}.section-head h2{margin:0;font-size:27px;letter-spacing:-.7px}.section-head p{color:var(--muted);margin:6px 0 0;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:-27px;position:relative}.stat{background:white;border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 8px 28px #1720330b}.stat strong{font-size:25px;display:block}.stat span{font-size:13px;color:var(--muted)}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}.filter{background:#fff;border:1px solid var(--line);color:#536078}.filter.active{background:#e9edff;color:#3d55d5;border-color:#cbd3ff}
+.search{width:100%;max-width:380px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:white;font:inherit;outline:none}.search:focus,input:focus,select:focus,textarea:focus{border-color:#8294ff;box-shadow:0 0 0 3px #4567f51a}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;transition:.2s;display:flex;flex-direction:column;min-height:205px}.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #1720330c}.card-top{display:flex;justify-content:space-between;align-items:center}.subject-icon{width:43px;height:43px;border-radius:13px;background:#eef1ff;display:grid;place-items:center;font-size:22px}.tag{font-size:11px;font-weight:800;padding:6px 9px;border-radius:30px;background:#effaf5;color:#16835d}.card h3{margin:15px 0 7px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}.card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:18px}.card-foot a{color:var(--blue);font-weight:800;font-size:13px;text-decoration:none}.empty{grid-column:1/-1;padding:35px;text-align:center;color:var(--muted);background:white;border:1px dashed #cfd5e2;border-radius:16px}
+.subjects{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.subject{background:white;border:1px solid var(--line);padding:17px 12px;border-radius:15px;text-align:center;font-weight:750;font-size:13px}.subject span{display:block;font-size:25px;margin-bottom:8px}
+.notice{background:#eef2ff;border:1px solid #dce3ff;border-radius:15px;padding:17px 19px;color:#34447c;font-size:13px;line-height:1.6;margin-top:28px}
+footer{background:#101827;color:#c8d1e3;padding:30px max(5vw,20px);text-align:center;font-size:13px}footer strong{color:white}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#10182799;z-index:10;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.modal{background:white;border-radius:20px;width:min(650px,100%);max-height:90vh;overflow:auto;padding:24px;box-shadow:0 25px 80px #0003}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.modal h2{margin:0}.close{background:#f0f2f7;color:#475467;padding:8px 12px}.field{display:grid;gap:6px;margin:13px 0}.field label{font-size:13px;font-weight:750}.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid #d9deea;border-radius:10px;font:inherit}.field textarea{min-height:85px;resize:vertical}.form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.admin-list{border-top:1px solid var(--line);margin-top:20px;padding-top:10px}.admin-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+@media(max-width:800px){.hero-inner{grid-template-columns:1fr}.hero-art{display:none}.grid{grid-template-columns:repeat(2,1fr)}.subjects{grid-template-columns:repeat(3,1fr)}nav{gap:11px}nav a{display:none}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.stats .stat{padding:14px}.hero{padding-top:52px}.section-head{align-items:start;flex-direction:column}.subjects{grid-template-columns:repeat(2,1fr)}header{padding:13px 16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">✦</div> StudySphere</div>
+  <nav><a href="#resources">Resources</a><a href="#subjects">Subjects</a><a href="#about">About</a></nav>
+  <button class="admin-btn" onclick="openAdmin()">⚙ Admin panel</button>
+</header>
+<section class="hero">
+ <div class="hero-inner">
+  <div><div class="eyebrow">Your Class 10 learning hub</div><h1>Study smarter.<br>Score with confidence.</h1><p>One place for CBSE Class 10 notes, previous-year questions, sample papers and revision resources. Learn at your own pace and prepare with a clear plan.</p>
+   <div class="hero-actions"><a class="btn primary" href="#resources" style="text-decoration:none">Explore resources →</a><a class="btn secondary" href="#subjects" style="text-decoration:none">Browse subjects</a></div>
+  </div>
+  <div class="hero-art"><div class="big">📚</div><h3>Your goals. Your pace.</h3><p>Notes • PYQs • Sample papers • Practice</p><div style="font-size:12px;color:#dce3f5;margin-top:20px">MADE FOR CBSE CLASS 10 STUDENTS</div></div>
+ </div>
+</section>
+<main class="wrap">
+ <div class="stats">
+  <div class="stat"><strong id="resourceCount">6</strong><span>Learning resources</span></div>
+  <div class="stat"><strong>5</strong><span>Core subjects</span></div>
+  <div class="stat"><strong>100%</strong><span>Free to explore</span></div>
+ </div>
+ <section id="resources" style="padding-top:55px">
+  <div class="section-head"><div><h2>Explore resources</h2><p>Find the material you need for your next study session.</p></div><input class="search" id="searchInput" placeholder="Search notes, chapters, papers..." oninput="renderResources()"></div>
+  <div class="filters" id="filters">
+   <button class="filter active" data-filter="All" onclick="setFilter('All',this)">All resources</button>
+   <button class="filter" data-filter="Notes" onclick="setFilter('Notes',this)">Notes</button>
+   <button class="filter" data-filter="PYQs" onclick="setFilter('PYQs',this)">PYQs</button>
+   <button class="filter" data-filter="Sample Papers" onclick="setFilter('Sample Papers',this)">Sample papers</button>
+   <button class="filter" data-filter="Practice" onclick="setFilter('Practice',this)">Practice</button>
+  </div>
+  <div class="grid" id="resourceGrid"></div>
+ </section>
+ <section id="subjects" style="padding-top:55px">
+  <div class="section-head"><div><h2>Browse by subject</h2><p>Jump straight to your subject of choice.</p></div></div>
+  <div class="subjects">
+   <div class="subject"><span>🔬</span>Science</div><div class="subject"><span>📐</span>Mathematics</div><div class="subject"><span>🌍</span>Social Science</div><div class="subject"><span>📖</span>English</div><div class="subject"><span>✍️</span>Hindi</div>
+  </div>
+ </section>
+ <section id="about" class="notice"><strong>About StudySphere</strong><br>StudySphere is a free learning-resource portal concept for CBSE Class 10 students. Resources added through the Admin panel are saved in this browser on this device. Add a direct PDF or document link to make it available from a resource card.</section>
+</main>
+<footer><strong>StudySphere</strong> · CBSE Class 10 Learning Hub<br><span style="opacity:.7">Learn consistently. Improve every day.</span></footer>
+
+<div class="modal-backdrop" id="adminModal" onclick="if(event.target===this)closeAdmin()">
+ <div class="modal">
+  <div class="modal-head"><div><div class="eyebrow" style="color:#6574c9">SITE MANAGEMENT</div><h2>Admin panel</h2></div><button class="close" onclick="closeAdmin()">✕</button></div>
+  <p style="color:#667085;font-size:13px;line-height:1.5">Add notes, PYQs, sample papers or practice links. Your changes are saved in this browser using local storage.</p>
+  <form id="resourceForm" onsubmit="addResource(event)">
+   <div class="field"><label for="title">Resource title</label><input id="title" required placeholder="e.g. Chemical Reactions - Chapter Notes"></div>
+   <div class="field"><label for="subject">Subject</label><select id="subject" required><option>Science</option><option>Mathematics</option><option>Social Science</option><option>English</option><option>Hindi</option></select></div>
+   <div class="field"><label for="type">Resource type</label><select id="type"><option>Notes</option><option>PYQs</option><option>Sample Papers</option><option>Practice</option></select></div>
+   <div class="field"><label for="description">Short description</label><textarea id="description" placeholder="What will students learn from this resource?"></textarea></div>
+   <div class="field"><label for="url">Resource link (PDF / Google Drive / webpage)</label><input id="url" type="url" placeholder="https://..."></div>
+   <div class="form-actions"><button class="primary" type="submit">＋ Add resource</button><button class="soft" type="button" onclick="exportResources()">Export resource list</button></div>
+  </form>
+  <div class="admin-list"><strong>Manage resources</strong><div id="adminList"></div></div>
+  <p style="font-size:11px;color:#9aa2b1;line-height:1.5;margin-top:16px">Important: this demo has no password or server-side access control. Anyone who can open this page can use the Admin panel. Do not publish it as-is if you need private admin access.</p>
+ </div>
+</div>
+<script>
+const starterResources=[
+ {id:1,title:"Chemical Reactions and Equations",subject:"Science",type:"Notes",description:"Chapter-wise revision notes and key concepts for quick revision.",url:""},
+ {id:2,title:"Life Processes - Practice Set",subject:"Science",type:"Practice",description:"Concept-check questions to strengthen your Biology preparation.",url:""},
+ {id:3,title:"Mathematics Previous Year Questions",subject:"Mathematics",type:"PYQs",description:"Board-style questions for focused exam practice.",url:""},
+ {id:4,title:"Social Science Sample Paper",subject:"Social Science",type:"Sample Papers",description:"Practice a complete paper and review your preparation.",url:""},
+ {id:5,title:"English Literature Revision",subject:"English",type:"Notes",description:"Chapter and poem revision material for the board examination.",url:""},
+ {id:6,title:"Hindi Course A PYQs",subject:"Hindi",type:"PYQs",description:"Previous-year question practice for Hindi Course A.",url:""}
+];
+let resources=[];
+try{resources=JSON.parse(localStorage.getItem("studysphere_resources"))||starterResources}catch(e){resources=starterResources}
+let activeFilter="All";
+const icons={Science:"🔬",Mathematics:"📐","Social Science":"🌍",English:"📖",Hindi:"✍️"};
+function save(){localStorage.setItem("studysphere_resources",JSON.stringify(resources))}
+function renderResources(){
+ const q=document.getElementById("searchInput").value.toLowerCase();
+ const items=resources.filter(r=>(activeFilter==="All"||r.type===activeFilter)&&[r.title,r.subject,r.type,r.description].join(" ").toLowerCase().includes(q));
+ const grid=document.getElementById("resourceGrid");
+ document.getElementById("resourceCount").textContent=resources.length;
+ if(!items.length){grid.innerHTML='<div class="empty">No resources found. Try another search or category.</div>';return}
+ grid.innerHTML=items.map(r=>`<article class="card"><div class="card-top"><div class="subject-icon">${icons[r.subject]||"📘"}</div><span class="tag">${escapeHtml(r.type)}</span></div><h3>${escapeHtml(r.title)}</h3><p>${escapeHtml(r.subject)} · ${escapeHtml(r.description||"Study resource for CBSE Class 10.")}</p><div class="card-foot"><span style="font-size:12px;color:#8a93a5">${escapeHtml(r.subject)}</span>${r.url?`<a href="${safeUrl(r.url)}" target="_blank" rel="noopener">Open resource ↗</a>`:'<span style="font-size:12px;color:#9aa2b1">Link not added yet</span>'}</div></article>`).join("");
+}
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function safeUrl(u){try{const x=new URL(u);return ["http:","https:"].includes(x.protocol)?escapeHtml(x.href):"#"}catch(e){return "#"}}
+function setFilter(f,el){activeFilter=f;document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));el.classList.add("active");renderResources()}
+function openAdmin(){document.getElementById("adminModal").classList.add("show");renderAdmin()}
+function closeAdmin(){document.getElementById("adminModal").classList.remove("show")}
+function addResource(e){e.preventDefault();const r={id:Date.now(),title:document.getElementById("title").value.trim(),subject:document.getElementById("subject").value,type:document.getElementById("type").value,description:document.getElementById("description").value.trim(),url:document.getElementById("url").value.trim()};resources.unshift(r);save();e.target.reset();renderResources();renderAdmin()}
+function deleteResource(id){if(!confirm("Delete this resource?"))return;resources=resources.filter(r=>r.id!==id);save();renderResources();renderAdmin()}
+function renderAdmin(){const el=document.getElementById("adminList");el.innerHTML=resources.length?resources.map(r=>`<div class="admin-row"><span><strong>${escapeHtml(r.title)}</strong><br><span style="color:#8a93a5">${escapeHtml(r.subject)} · ${escapeHtml(r.type)}</span></span><button class="danger" onclick="deleteResource(${r.id})">Delete</button></div>`).join(""):'<p style="color:#8a93a5;font-size:13px">No resources yet.</p>'}
+function exportResources(){const blob=new Blob([JSON.stringify(resources,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="studysphere-resources.json";a.click();URL.revokeObjectURL(a.href)}
+renderResources();
+</script>
+</body>
+</html>
